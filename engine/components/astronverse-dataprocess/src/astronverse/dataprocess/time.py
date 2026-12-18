@@ -186,7 +186,8 @@ class TimeProcess:
         if time_unit == TimeUnitType.DAY:
             return int(diff_seconds / 86400)
         if time_unit in {TimeUnitType.MONTH, TimeUnitType.YEAR}:
-            delta = relativedelta(time_2.time, time_1.time)
+            start, end = sorted((time_1.time, time_2.time))
+            delta = relativedelta(end, start)
             if time_unit == TimeUnitType.MONTH:
                 return delta.years * 12 + delta.months
             return delta.years

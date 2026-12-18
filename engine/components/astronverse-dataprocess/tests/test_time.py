@@ -203,6 +203,19 @@ class TestTimeProcess(unittest.TestCase):
         result = TimeProcess.get_time_difference(time_1=time_1, time_2=time_2, time_unit=TimeUnitType.SECOND)
         self.assertEqual(result, 30)  # 应该返回绝对值
 
+    def test_get_time_difference_months_years_reverse_order(self):
+        """测试计算时间差 - 月/年级时间顺序颠倒"""
+        time_1 = Date()
+        time_1.time = datetime(2026, 3, 1, 10, 0, 0)
+
+        time_2 = Date()
+        time_2.time = datetime(2023, 1, 1, 10, 0, 0)
+
+        result = TimeProcess.get_time_difference(time_1=time_1, time_2=time_2, time_unit=TimeUnitType.MONTH)
+        self.assertEqual(result, 38)
+        result = TimeProcess.get_time_difference(time_1=time_1, time_2=time_2, time_unit=TimeUnitType.YEAR)
+        self.assertEqual(result, 3)
+
     def test_format_datetime_ymd_hms(self):
         """测试格式化时间 - YMD_HMS格式"""
         result = TimeProcess.format_datetime(time=self.test_date, format_type=TimeFormatType.YMD_HMS)
